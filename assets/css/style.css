@@ -317,21 +317,25 @@ ul, ol { padding: 0; list-style: none; }
   color: var(--paper);
 }
 .brand__name span {
+  /* Matches the footer lockup's INTERNATIONAL: semi-bold and evenly tracked
+     to run the full width of RIACORP. */
   font-family: var(--font-brand);
-  font-weight: 300;
-  font-size: 0.6rem;
-  letter-spacing: 0.335em;
-  margin-right: -0.335em;
-  margin-top: 0.5rem;
+  font-weight: 600;
+  font-size: 0.68rem;
+  letter-spacing: 0.11em;
+  margin-right: -0.11em;
+  margin-top: 0.4rem;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--paper);
 }
+/* The footer lockup picks out the first I and the IO in gold; so does this. */
+.brand__name span em { font-style: normal; color: var(--gold); }
 @media (max-width: 899px) { :root { --header-h: 68px; } .brand__mark { width: 46px; } }
 @media (max-width: 420px) {
   .brand { gap: 0.6rem; }
   .brand__mark { width: 42px; }
   .brand__name b { font-size: 1.16rem; }
-  .brand__name span { font-size: 0.52rem; letter-spacing: 0.28em; margin-right: -0.28em; }
+  .brand__name span { font-size: 0.56rem; letter-spacing: 0.18em; margin-right: -0.18em; }
 }
 
 .nav { display: flex; align-items: center; gap: var(--space-3); }
