@@ -88,11 +88,85 @@ art: contact.svg
         </div>
 
         <div class="form__row">
+          <div class="field field--phone">
+            <label for="f-phone">Phone Number <abbr title="required">*</abbr></label>
+            <!-- Country code and number are separate inputs; both are required.
+                 The code box suggests common codes (type a code or a country). -->
+            <div class="phone">
+              <input id="f-phone-code" name="phone_country_code" type="text" inputmode="tel" autocomplete="tel-country-code" list="dial-codes" placeholder="+44" maxlength="5" pattern="\+[0-9]{1,4}" required aria-label="Country code" data-dial-code>
+              <input id="f-phone" name="phone_number" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="e.g., 20 7946 0958" pattern="[0-9 \(\)\-]{6,18}" required>
+            </div>
+            <datalist id="dial-codes">
+              <option value="+1" label="United States / Canada"></option>
+              <option value="+44" label="United Kingdom"></option>
+              <option value="+61" label="Australia"></option>
+              <option value="+64" label="New Zealand"></option>
+              <option value="+49" label="Germany"></option>
+              <option value="+33" label="France"></option>
+              <option value="+31" label="Netherlands"></option>
+              <option value="+32" label="Belgium"></option>
+              <option value="+39" label="Italy"></option>
+              <option value="+34" label="Spain"></option>
+              <option value="+351" label="Portugal"></option>
+              <option value="+41" label="Switzerland"></option>
+              <option value="+43" label="Austria"></option>
+              <option value="+46" label="Sweden"></option>
+              <option value="+47" label="Norway"></option>
+              <option value="+45" label="Denmark"></option>
+              <option value="+358" label="Finland"></option>
+              <option value="+353" label="Ireland"></option>
+              <option value="+48" label="Poland"></option>
+              <option value="+420" label="Czech Republic"></option>
+              <option value="+30" label="Greece"></option>
+              <option value="+90" label="Turkey"></option>
+              <option value="+7" label="Russia / Kazakhstan"></option>
+              <option value="+380" label="Ukraine"></option>
+              <option value="+971" label="United Arab Emirates"></option>
+              <option value="+966" label="Saudi Arabia"></option>
+              <option value="+974" label="Qatar"></option>
+              <option value="+965" label="Kuwait"></option>
+              <option value="+968" label="Oman"></option>
+              <option value="+973" label="Bahrain"></option>
+              <option value="+972" label="Israel"></option>
+              <option value="+20" label="Egypt"></option>
+              <option value="+27" label="South Africa"></option>
+              <option value="+234" label="Nigeria"></option>
+              <option value="+254" label="Kenya"></option>
+              <option value="+212" label="Morocco"></option>
+              <option value="+91" label="India"></option>
+              <option value="+977" label="Nepal"></option>
+              <option value="+975" label="Bhutan"></option>
+              <option value="+880" label="Bangladesh"></option>
+              <option value="+94" label="Sri Lanka"></option>
+              <option value="+92" label="Pakistan"></option>
+              <option value="+86" label="China"></option>
+              <option value="+852" label="Hong Kong"></option>
+              <option value="+886" label="Taiwan"></option>
+              <option value="+81" label="Japan"></option>
+              <option value="+82" label="South Korea"></option>
+              <option value="+65" label="Singapore"></option>
+              <option value="+60" label="Malaysia"></option>
+              <option value="+66" label="Thailand"></option>
+              <option value="+84" label="Vietnam"></option>
+              <option value="+62" label="Indonesia"></option>
+              <option value="+63" label="Philippines"></option>
+              <option value="+55" label="Brazil"></option>
+              <option value="+52" label="Mexico"></option>
+              <option value="+54" label="Argentina"></option>
+              <option value="+56" label="Chile"></option>
+              <option value="+57" label="Colombia"></option>
+              <option value="+51" label="Peru"></option>
+            </datalist>
+            <span class="field__error">Please enter your country code (e.g., +44) and phone number.</span>
+          </div>
           <div class="field">
             <label for="f-company">Company Legal Name <abbr title="required">*</abbr></label>
             <input id="f-company" name="company" type="text" autocomplete="organization" placeholder="e.g., Global Nutraceuticals Inc." required>
             <span class="field__error">Please enter your registered company name.</span>
           </div>
+        </div>
+
+        <div class="form__row">
           <div class="field">
             <label for="f-website-url">Company Website URL</label>
             <input id="f-website-url" name="website_url" type="url" autocomplete="url" placeholder="e.g., company.com">

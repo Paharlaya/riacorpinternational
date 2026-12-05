@@ -238,12 +238,22 @@
     var subjectField = form.querySelector("[data-subject]");
     var val = function (n) { var f = form.querySelector('[name="' + n + '"]'); return f ? f.value.trim() : ""; };
 
+    /* Country code: tidy "44" or "0044" into "+44" so the pattern check passes. */
+    var dial = form.querySelector("[data-dial-code]");
+    if (dial) {
+      dial.addEventListener("blur", function () {
+        var d = dial.value.replace(/[^0-9]/g, "").replace(/^00/, "");
+        if (d) dial.value = "+" + d.slice(0, 4);
+      });
+    }
+
     var validate = function () {
       var required = form.querySelectorAll("[required]");
       var firstBad = null;
       Array.prototype.forEach.call(required, function (field) {
         var bad = field.type === "checkbox" ? !field.checked : !field.value.trim();
         if (!bad && field.type === "email") bad = !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(field.value.trim());
+        if (!bad && field.pattern) bad = !new RegExp("^(?:" + field.pattern + ")$").test(field.value.trim());
         setInvalid(field, bad);
         if (bad && !firstBad) firstBad = field;
       });
@@ -279,6 +289,7 @@
           "",
           "Full name:            " + val("name"),
           "Corporate email:      " + val("email"),
+          "Phone:                " + val("phone_country_code") + " " + val("phone_number"),
           "Company legal name:   " + val("company"),
           "Company website:      " + (val("website_url") || "—"),
           "Country of destination: " + val("country"),

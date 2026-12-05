@@ -1230,6 +1230,9 @@ html:has(.hero) .site-header:not(.is-solid)::before { opacity: 1; }
 .field textarea { min-height: 150px; resize: vertical; }
 .field.is-invalid input, .field.is-invalid textarea, .field.is-invalid select { border-color: #c2402f; }
 .field__error { font-size: var(--fs-7); color: #b3261e; display: none; }
+/* Phone: a narrow country-code box beside the number. */
+.phone { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0.5rem; }
+.phone input { min-width: 0; }
 .field label abbr { color: var(--gold-deep); text-decoration: none; margin-left: 0.15rem; }
 .field__hint {
   font-size: var(--fs-7);
