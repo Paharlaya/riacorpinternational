@@ -216,21 +216,23 @@ filling the gap.
 
 ## Certifications
 
-The certifications page presents all listed certifications as Riacorp's own,
-which was a deliberate choice for the demo. If some are in fact held by
-manufacturing partners rather than by Riacorp, relabel the relevant section
-heading in `src/pages/certifications.html` — the page is already split into
-three blocks to make that a one-line change.
+Registrations and certifications now live on the Quality & Compliance page
+(`src/pages/compliance.html`); `certifications.html` is a redirect stub. If any
+certification is held by a manufacturing partner rather than by Riacorp, say so
+next to it on that page.
 
 ## Custom domain
 
-There is no `CNAME` file on purpose. With one present, GitHub Pages redirects
-the github.io address to the custom domain, which breaks the site until DNS
-exists. Once the domain is live:
+The site is live at **https://riacorpinternational.com**, served by GitHub
+Pages from `main`. The `CNAME` file in the root holds the domain; the
+github.io address redirects to it.
 
-```bash
-./scripts/set-domain.sh riacorpinternational.com
-```
+DNS is at Hostinger. Website records: four `A` records on `@` pointing at
+GitHub Pages (185.199.108.153, .109.153, .110.153, .111.153) and `www` as a
+CNAME to `paharlaya.github.io`. The MX, SPF, DMARC, DKIM and autodiscover
+records belong to Microsoft 365 email; leave them alone when touching the
+website records.
 
-That rewrites the domain across the site, writes `CNAME`, and prints the DNS
-records to add.
+`scripts/set-domain.sh <domain>` rewrites the domain across the pages, schema,
+sitemap and robots.txt if it ever changes. Search engines may index every page
+except 404.html, which opts out with `robots: noindex` in its metadata.

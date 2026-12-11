@@ -1,6 +1,4 @@
 User-agent: *
-Disallow: /
+Allow: /
 
-# Demo build. Replace with the two lines below when going live:
-#   Allow: /
-#   Sitemap: https://paharlaya.github.io/riacorpinternational/sitemap.xml
+Sitemap: https://riacorpinternational.com/sitemap.xml

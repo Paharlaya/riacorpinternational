@@ -57,6 +57,12 @@ for (const file of files) {
       .replaceAll("{{TITLE}}", fields.title)
       .replaceAll("{{DESCRIPTION}}", fields.description)
       .replaceAll("{{SLUG}}", slug)
+      // A page can opt out of search with "robots: noindex" in its metadata
+      // (the 404 page does); every other page is indexable.
+      .replaceAll("{{ROBOTS}}", fields.robots ? `<meta name="robots" content="${fields.robots}">\n` : "")
+      // GitHub serves 404.html at whatever path was requested, so its relative
+      // asset links need a root base to resolve from any depth.
+      .replace("<meta charset=\"utf-8\">", file === "404.html" ? "<meta charset=\"utf-8\">\n<base href=\"/\">" : "<meta charset=\"utf-8\">")
       .replaceAll("{{SCHEMA}}", fields.schema ? "\n" + fs.readFileSync("src/schema/" + fields.schema, "utf8").trim() : "") +
     header +
     "\n" +

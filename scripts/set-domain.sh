@@ -4,7 +4,8 @@
 #   ./set-domain.sh yourdomain.com
 #
 # Updates canonical, og:url, og:image, JSON-LD, robots.txt, sitemap.xml,
-# the enquiry-message header in main.js, and writes the CNAME file.
+# the enquiry-message header in main.js, the src/schema breadcrumbs, and
+# writes the CNAME file.
 
 set -euo pipefail
 
@@ -16,7 +17,7 @@ fi
 NEW="${1#http://}"; NEW="${NEW#https://}"; NEW="${NEW%/}"
 OLD="$( [ -f CNAME ] && cat CNAME || echo paharlaya.github.io/riacorpinternational )"
 
-FILES=$(grep -rl "$OLD" . --include="*.html" --include="*.txt" --include="*.xml" --include="*.js" --include="*.webmanifest" 2>/dev/null || true)
+FILES=$(grep -rl "$OLD" . --include="*.html" --include="*.txt" --include="*.xml" --include="*.js" --include="*.webmanifest" --include="*.json" --exclude-dir=.git 2>/dev/null || true)
 
 if [ -n "$FILES" ]; then
     echo "$FILES" | while read -r f; do
